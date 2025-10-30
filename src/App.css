@@ -1,0 +1,309 @@
+/* Simple reset and base styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #141414;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+/* The Grid Container */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px; /* Space between cards */
+}
+
+/* The Movie Card Itself */
+.movie-card {
+  background-color: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.movie-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.movie-card h3 {
+  font-size: 1rem;
+  padding: 10px;
+  text-align: center;
+  /* Hide text that is too long */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Add this to the bottom of src/App.css */
+.movie-card-link {
+  text-decoration: none; /* Remove underline from link */
+  color: inherit; /* Make the link text inherit the parent's color (white) */
+}
+/* --- Add this CSS to the BOTTOM of App.css --- */
+
+.movie-detail-page {
+  max-width: 1200px;
+  margin: 20px auto;
+  color: #fff;
+}
+
+/* Back Button */
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #00bfff; /* Bright blue */
+  text-decoration: none;
+  font-weight: bold;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Backdrop Image */
+.backdrop-container {
+  position: relative;
+  width: 100%;
+  height: 500px; /* Fixed height for backdrop */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.backdrop-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cover the container */
+  object-position: top; /* Focus on the top part */
+}
+
+.backdrop-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(20, 20, 20, 1) 10%,
+    rgba(20, 20, 20, 0.5) 50%,
+    rgba(20, 20, 20, 0) 100%
+  );
+}
+
+/* Main Content Area */
+.detail-content {
+  display: flex;
+  margin-top: -150px; /* Pull content up over the backdrop */
+  position: relative; /* Make sure it's on top of the overlay */
+  padding: 0 40px;
+  gap: 30px;
+}
+
+.detail-poster img {
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-info h1 {
+  font-size: 3.5rem;
+  text-align: left;
+  margin-top: 130px; /* Align with bottom of poster */
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.overview {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.rating {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Where to Watch Section */
+.watch-providers {
+  margin-top: 30px;
+}
+
+.provider-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.provider-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background-color: white; /* Show logos clearly */
+}
+
+/* --- Add this CSS to the BOTTOM of App.css --- */
+
+/* Main Content Layout */
+.main-content {
+  padding-top: 80px; /* Give space for the fixed navbar */
+}
+
+/* Make the app-container in HomePage reusable */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Navbar Styles */
+.navbar {
+  width: 100%;
+  height: 70px;
+  background-color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed; /* Fix it to the top */
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  padding: 0 20px;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px; /* Match app-container */
+}
+
+.navbar-logo {
+  color: #00bfff; /* Bright blue */
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Search Form Styles */
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 20px;
+  border: 1px solid #444;
+  background-color: #333;
+  color: white;
+}
+.search-input::placeholder {
+  color: #aaa;
+}
+
+.search-button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  background-color: #00bfff;
+  color: #141414;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.search-button:hover {
+  background-color: #009acd;
+}
+
+/* Search Page Title */
+.search-title {
+  font-size: 2.5rem;
+  border-bottom: 2px solid #00bfff;
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+/* --- Fix a small conflict --- */
+/* The HomePage and MovieDetailPage have their own padding.
+   Let's make sure the .app-container in HomePage doesn't 
+   add extra padding since .main-content is already doing it. */
+.main-content .app-container {
+  padding: 0; /* Remove double padding */
+}
+/* We also need to fix the h1 in HomePage */
+.main-content .app-container h1 {
+  padding-top: 20px; /* Add back padding for the title */
+}
+
+/* --- Add this CSS to the BOTTOM of App.css --- */
+
+/* Navbar Link */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.nav-link:hover {
+  opacity: 1;
+  color: #00bfff;
+}
+
+/* Watchlist Button on Detail Page */
+.watchlist-button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  background-color: #00bfff;
+  color: #141414;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.watchlist-button:hover {
+  background-color: #fff;
+}
+
+/* Watchlist Page Message */
+.empty-watchlist-message {
+  font-size: 1.2rem;
+  text-align: center;
+  opacity: 0.7;
+  margin-top: 50px;
+}
